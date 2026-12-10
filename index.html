@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Urmi Ma'am</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, #2b1055, #120428, #070114);
+            color: #ffffff;
+            font-family: 'Hind Siliguri', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Floating Falling Text Rain */
+        .rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .falling-text {
+            position: absolute;
+            top: -50px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            background: linear-gradient(45deg, #ffd700, #ff8c00, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.75;
+            white-space: nowrap;
+            animation: fall linear infinite;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(-5deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(105vh) rotate(5deg);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 28px;
+            padding: 35px 26px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.05);
+            transition: all 0.5s ease;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.7s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.12);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 50px;
+            margin-bottom: 18px;
+        }
+
+        .icon-box {
+            font-size: 52px;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1.en-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff5c0, #ffd700, #ffb700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 14px;
+            line-height: 1.25;
+        }
+
+        p.bn-text {
+            font-size: 16.5px;
+            line-height: 1.75;
+            color: #f1f1f5;
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+
+        p.bn-long-text {
+            font-size: 15.5px;
+            line-height: 1.85;
+            color: #f4f4f8;
+            text-align: justify;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 18px;
+            border-radius: 16px;
+            border-left: 3px solid #ffd700;
+            margin-bottom: 24px;
+        }
+
+        /* Photo Frame */
+        .photo-frame {
+            width: 175px;
+            height: 175px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, #ffd700, #ff4e88, #8a2be2);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #160730;
+            background-color: #2b1055;
+        }
+
+        .music-indicator {
+            font-size: 13px;
+            color: #ffd700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            opacity: 0.9;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 28px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(255, 65, 108, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(255, 65, 108, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .signature {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffd700;
+            margin-bottom: 22px;
+        }
+
+        /* Floating Music Toggle */
+        .music-toggle {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            color: #ffd700;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 18px;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Rain Effect Container -->
+    <div class="rain-container" id="rainContainer"></div>
+
+    <!-- Music Control Button -->
+    <button class="music-toggle" id="musicBtn" onclick="toggleMusic()" title="Music On/Off">🎵</button>
+
+    <!-- Main Presentation Card -->
+    <div class="card">
+
+        <!-- Page 1: Welcome -->
+        <div class="page active" id="page1">
+            <div class="badge">SPECIAL TRIBUTE</div>
+            <div class="icon-box">🩺✨</div>
+            <h1 class="en-title">Welcome, Urmi Mem</h1>
+            <p class="bn-text">
+                আপনার জন্মদিন উপলক্ষে আমাদের পক্ষ থেকে একটি ছোট্ট বিশেষ আয়োজন। সুরের মূর্ছনায় শুভেচ্ছা বার্তাটি উপভোগ করতে নিচের বাটনে ক্লিক করুন।
+            </p>
+            <button class="btn btn-primary" onclick="startCelebration()">Start Celebration →</button>
+        </div>
+
+        <!-- Page 2: Photo & Birthday Celebration -->
+        <div class="page" id="page2">
+            <div class="badge">BIRTHDAY CELEBRATION</div>
+            <div class="photo-frame">
+                <img src="IMG-20261210-WA0001.jpg" alt="Dr. Urmi Mem" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3774/3774299.png'">
+            </div>
+            <h1 class="en-title">Happy Birthday, Urmi Mem!</h1>
+            <div class="music-indicator">🎶 জন্মদিনের মিষ্টি সুর বাজছে...</div>
+            <p class="bn-text">
+                আজকের এই বিশেষ দিনটি আপনার জীবনে বয়ে আনুক অনাবিল আনন্দ, সুস্বাস্থ্য এবং অফুরন্ত প্রশান্তি। আপনার প্রতিটি মুহূর্ত হোক ভালোবাসা ও সাফল্যে ভরা।
+            </p>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="goToPage(3)">হৃদয়ের বার্তা পড়ুন →</button>
+            </div>
+        </div>
+
+        <!-- Page 3: Heartfelt Wishes -->
+        <div class="page" id="page3">
+            <div class="badge">HEARTFELT TRIBUTE</div>
+            <div class="icon-box">💐🩺</div>
+            <h1 class="en-title">Respected Urmi Mem</h1>
+            <p class="bn-long-text">
+                একজন আদর্শ চিকিৎসক হিসেবে আপনার মমতা, ধৈর্য এবং মানুষের প্রতি নিঃস্বার্থ সেবা আমাদের সবার জন্য এক বিশাল অনুপ্রেরণা। আপনার হাতের পরশে এবং আন্তরিকতায় অসংখ্য মানুষ নতুন জীবন ও সুস্থতা ফিরে পায়। পেশাগত জীবনের পাশাপাশি ব্যক্তিজীবনেও আপনার সততা ও অমায়িক ব্যবহার আমাদের মুগ্ধ করে। জন্মদিনের এই শুভক্ষণে পরম করুণাময়ের কাছে প্রার্থনা করি—আপনার প্রতিটি দিন হোক সাফল্যমণ্ডিত, নিরাপদ ও সুন্দর।
+            </p>
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="goToPage(2)">← পেছনে</button>
+                <button class="btn btn-primary" onclick="goToPage(4)">পরবর্তী →</button>
+            </div>
+        </div>
+
+        <!-- Page 4: Final Wishes -->
+        <div class="page" id="page4">
+            <div class="badge">BEST WISHES ALWAYS</div>
+            <div class="icon-box">🎂🌟💖</div>
+            <h1 class="en-title">Many Many Happy Returns of the Day!</h1>
+            <p class="bn-text">
+                সৃষ্টিকর্তা আপনাকে সর্বদা সুস্থ, নিরাপদ ও হাসিখুশি রাখুন। আপনার আগামী দিনগুলো আরও উজ্জ্বল ও গৌরবময় হোক—এই কামনাই করি।
+            </p>
+            <div class="signature">— শ্রদ্ধান্তে, মেহেরাজ</div>
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="goToPage(1)">আবার দেখুন ↻</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyTimeout = null;
+        let rainInterval = null;
+
+        // Happy Birthday Melody Notes (Frequency in Hz, Duration in seconds)
+        const song = [
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 1.1 },
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.1 },
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 523.25, d: 0.6 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 0.6 }, { f: 293.66, d: 1.1 },
+            { f: 466.16, d: 0.35 }, { f: 466.16, d: 0.25 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.2 }
+        ];
+
+        function playTone(freq, duration, startTime) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const subOsc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            // Soft Music-Box / Bell harmonics
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            subOsc.type = 'triangle';
+            subOsc.frequency.setValueAtTime(freq * 2, startTime); // Octave harmonic for chime feel
+
+            const subGain = audioCtx.createGain();
+            subGain.gain.setValueAtTime(0.08, startTime);
+
+            gain.gain.setValueAtTime(0.001, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.28, startTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration + 0.25);
+
+            osc.connect(gain);
+            subOsc.connect(subGain);
+            subGain.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(startTime);
+            subOsc.start(startTime);
+            osc.stop(startTime + duration + 0.3);
+            subOsc.stop(startTime + duration + 0.3);
+        }
+
+        function playMelodyLoop() {
+            if (!isPlaying) return;
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            let currentTime = audioCtx.currentTime + 0.1;
+            let totalDuration = 0;
+
+            song.forEach(note => {
+                playTone(note.f, note.d, currentTime);
+                currentTime += note.d + 0.06;
+                totalDuration += (note.d + 0.06) * 1000;
+            });
+
+            melodyTimeout = setTimeout(() => {
+                if (isPlaying) playMelodyLoop();
+            }, totalDuration + 800);
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            if (isPlaying) {
+                isPlaying = false;
+                clearTimeout(melodyTimeout);
+                if (audioCtx) audioCtx.suspend();
+                btn.innerText = '🔇';
+            } else {
+                isPlaying = true;
+                btn.innerText = '🎵';
+                playMelodyLoop();
+            }
+        }
+
+        // Falling "Happy Birthday Urmi Ma'am" Rain Effect
+        function createFallingText() {
+            const container = document.getElementById('rainContainer');
+            const el = document.createElement('div');
+            el.className = 'falling-text';
+            el.innerText = "✨ Happy Birthday Urmi Mem ✨";
+            
+            el.style.left = Math.random() * 85 + '%';
+            el.style.fontSize = (Math.random() * 6 + 13) + 'px';
+            const duration = Math.random() * 5 + 6; // 6s to 11s
+            el.style.animationDuration = duration + 's';
+            
+            container.appendChild(el);
+
+            setTimeout(() => {
+                el.remove();
+            }, duration * 1000);
+        }
+
+        function startRain() {
+            if (rainInterval) return;
+            for (let i = 0; i < 8; i++) {
+                setTimeout(createFallingText, i * 600);
+            }
+            rainInterval = setInterval(createFallingText, 900);
+        }
+
+        function goToPage(pageNum) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+        }
+
+        function startCelebration() {
+            goToPage(2);
+            startRain();
+            if (!isPlaying) {
+                isPlaying = true;
+                document.getElementById('musicBtn').innerText = '🎵';
+                playMelodyLoop();
+            }
+        }
+    </script>
+</body>
+</html>
